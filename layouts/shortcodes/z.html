@@ -12,5 +12,7 @@
 {{- /* KaTeX wraps the sign in an extra <mo>, and Chrome doesn't lay out math
       inside an <mo>, so the z would land beside the sign. Unwrap it. */ -}}
 {{- $math = replaceRE `<mo><mover><mo><mo>≈</mo></mo><mi>z</mi></mover></mo>` `<mover><mo>≈</mo><mi>z</mi></mover>` $math | safeHTML -}}
-<span class="zequal" tabindex="0"><sup>Z</sup>{{ .Get 0 }}<template>{{ $math }}</template></span>
+{{- /* Keep the template before the number: hugo --minify deletes any space
+      that follows a template, which would glue the number to the next word. */ -}}
+<span class="zequal" tabindex="0"><sup>Z</sup><template>{{ $math }}</template>{{ .Get 0 }}</span>
 {{- /* Trim the newline. */ -}}

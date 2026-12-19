@@ -1,4 +1,4 @@
-/* Outline that follows the reader (layouts/shortcodes/outline.html).
+/* Outline that follows the reader (assets/js/outline.js).
    Narrow screens: a bar along the bottom showing where you are; tap to open.
    Wide screens: always open, in the empty space right of the article. */
 .outline {
@@ -88,7 +88,7 @@
 }
 
 /* Just above READING_LINE in outline.js, so a clicked entry becomes current. */
-.post-content h2,
+.post-content :is(h1, h2, h3, h4, h5, h6),
 .post-content :is([data-o], [data-o3], [data-o4]) {
   scroll-margin-top: 34vh;
 }
