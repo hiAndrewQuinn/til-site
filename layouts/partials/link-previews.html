@@ -1,0 +1,26 @@
+{{- /* Copies the andrew-quinn.me pages this page links to, so that
+      assets/js/hover-popups.js can preview them. That site doesn't let other
+      sites read its pages from the browser, so it has to happen at build time.
+      A page that can't be downloaded just doesn't get a preview. */ -}}
+{{- $copies := dict -}}
+{{- range findRESubmatch `href="?(https://andrew-quinn\.me/[^"#?> ]+)` .Content -}}
+  {{- $url := strings.TrimRight "/" (index . 1) -}}
+  {{- if not (or (isset $copies $url) (findRE `\.[a-z]+$` $url)) -}}
+    {{- with try (resources.GetRemote (printf "%s/" $url)) -}}
+      {{- if .Err -}}
+        {{- warnf "No link preview for %s: %s" $url .Err -}}
+      {{- else -}}{{- with .Value -}}
+        {{- $body := findRESubmatch `(?s)<div id="?content"?>(.*?)(?:<div class="?(?:share-buttons|print-version-container)|<section class="?comments-section|<div id="?cusdis_thread|</body>)` .Content 1 -}}
+        {{- $title := findRESubmatch `(?s)<h1>(.*?)</h1>` .Content 1 -}}
+        {{- if and $body $title -}}
+          {{- $html := printf `<!doctype html><meta name="robots" content="noindex"><h1 class="post-title">%s</h1><div class="post-content">%s</div>` (index $title 0 1) (index $body 0 1) -}}
+          {{- $copy := resources.FromString (printf "previews/%s.html" (md5 $url)) $html -}}
+          {{- $copies = merge $copies (dict $url $copy.RelPermalink) -}}
+        {{- end -}}
+      {{- end -}}{{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- with $copies }}
+    <script type="application/json" id="link-previews">{{ . | jsonify | safeJS }}</script>
+{{- end }}
