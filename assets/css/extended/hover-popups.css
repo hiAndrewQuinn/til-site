@@ -1,0 +1,97 @@
+/* Popup for footnotes and zequals (assets/js/hover-popups.js). */
+.hover-popup {
+  position: absolute;
+  z-index: 100;
+  width: max-content;
+  overflow: auto;
+  padding: 12px 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--entry);
+  box-shadow: 0 6px 24px rgb(0 0 0 / 45%);
+  color: var(--content);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+/* First half second: only a shaded outline of what is about to be covered. */
+.hover-popup.is-pending {
+  background: color-mix(in srgb, var(--content) 14%, transparent);
+  pointer-events: none;
+}
+
+.hover-popup.is-pending > * {
+  visibility: hidden;
+}
+
+.hover-popup a {
+  color: var(--secondary);
+  text-decoration: underline;
+}
+
+.hover-popup math {
+  font-size: 18px;
+}
+
+/* A rounded number with its exact calculation (layouts/shortcodes/z.html). */
+.zequal {
+  cursor: help;
+}
+
+.zequal sup {
+  margin-inline-end: 1px;
+  color: var(--tertiary);
+  font-size: 0.65em;
+  font-weight: 600;
+  line-height: 0;
+}
+
+.zequal:focus-visible {
+  outline: 2px solid var(--content);
+  outline-offset: 2px;
+}
+
+.hover-popup-footer {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+  color: color-mix(in srgb, var(--content) 80%, transparent);
+  font-size: 13px;
+}
+
+/* Preview of a linked page. The size is fixed, because the box appears before
+   the page has loaded. */
+.hover-popup.is-preview {
+  width: 460px;
+  height: 360px;
+  overscroll-behavior: contain;
+}
+
+.hover-popup .hover-preview-title {
+  display: block;
+  margin-bottom: 10px;
+  color: var(--primary);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.hover-popup .post-content {
+  margin: 0;
+  font-size: 15px;
+}
+
+.hover-popup .post-content :is(h1, h2, h3, h4, h5, h6) {
+  margin: 16px 0 8px;
+  font-size: 16px;
+}
+
+.hover-popup .post-content :is(p, ul, ol, blockquote, pre, figure) {
+  margin-bottom: 12px;
+}
+
+.hover-popup .post-content img {
+  max-width: 100%;
+  height: auto;
+  margin: 0 0 12px;
+}

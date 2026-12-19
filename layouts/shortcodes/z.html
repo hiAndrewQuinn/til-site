@@ -1,0 +1,16 @@
+{{- /* A number rounded with zequals. Shows a superscript Z before the number,
+      and the exact calculation when you hover or tap it.
+      Arguments, both in backticks: the number to show, then LaTeX for the
+      calculation. Example arguments: `$400` `\frac{\$3{,}885{,}143}{8{,}700}`
+      Hugo turns the LaTeX into MathML at build time, so readers don't need
+      MathJax.
+      Behavior: assets/js/hover-popups.js
+      Styles:   assets/css/extended/hover-popups.css */ -}}
+{{- /* Zequals gets its own sign: a small z on top of the usual wavy equals. */ -}}
+{{- $latex := replace (.Get 1) `\approx` `\overset{z}{\approx}` -}}
+{{- $math := transform.ToMath $latex (dict "output" "mathml" "displayMode" true) -}}
+{{- /* KaTeX wraps the sign in an extra <mo>, and Chrome doesn't lay out math
+      inside an <mo>, so the z would land beside the sign. Unwrap it. */ -}}
+{{- $math = replaceRE `<mo><mover><mo><mo>≈</mo></mo><mi>z</mi></mover></mo>` `<mover><mo>≈</mo><mi>z</mi></mover>` $math | safeHTML -}}
+<span class="zequal" tabindex="0"><sup>Z</sup>{{ .Get 0 }}<template>{{ $math }}</template></span>
+{{- /* Trim the newline. */ -}}

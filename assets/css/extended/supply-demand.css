@@ -1,0 +1,130 @@
+/* Interactive supply-and-demand toy (layouts/shortcodes/supply-demand.html). */
+.supply-demand {
+  --sd-demand: #b27a2e;
+  --sd-supply: #0a6640;
+
+  max-width: 560px;
+  margin: 0 auto var(--content-gap);
+  font-size: 16px;
+}
+
+.dark .supply-demand {
+  color-scheme: dark;
+  --sd-demand: #c8702f;
+  --sd-supply: #3f9f6b;
+}
+
+.supply-demand svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.supply-demand svg text {
+  fill: var(--content);
+  font-size: 16px;
+}
+
+.supply-demand .sd-axis {
+  stroke: var(--content);
+  stroke-opacity: 0.5;
+}
+
+.supply-demand .sd-demand,
+.supply-demand .sd-supply,
+.supply-demand .sd-ghost {
+  fill: none;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.supply-demand .sd-demand {
+  stroke: var(--sd-demand);
+}
+
+.supply-demand .sd-supply {
+  stroke: var(--sd-supply);
+}
+
+.supply-demand .sd-ghost {
+  stroke: var(--sd-supply);
+  stroke-width: 2;
+  stroke-dasharray: 2 7;
+  stroke-opacity: 0.7;
+}
+
+.supply-demand .sd-ghost-demand {
+  stroke: var(--sd-demand);
+}
+
+.supply-demand .sd-guide {
+  fill: none;
+  stroke: var(--content);
+  stroke-opacity: 0.5;
+  stroke-dasharray: 4 4;
+}
+
+.supply-demand .sd-point {
+  fill: var(--content);
+  stroke: var(--theme);
+  stroke-width: 2;
+}
+
+.supply-demand .sd-controls {
+  display: grid;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.supply-demand .sd-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.supply-demand button {
+  padding: 6px 12px;
+  border: 1px solid var(--content);
+  border-radius: var(--radius);
+}
+
+.supply-demand button[aria-pressed="true"] {
+  background: var(--content);
+  color: var(--theme);
+}
+
+.supply-demand button:focus-visible,
+.supply-demand input:focus-visible {
+  outline: 2px solid var(--content);
+  outline-offset: 3px;
+}
+
+.supply-demand label {
+  display: block;
+}
+
+.supply-demand input[type="range"] {
+  display: block;
+  width: 100%;
+  min-height: 28px;
+  cursor: pointer;
+}
+
+.supply-demand .sd-supply-input {
+  accent-color: var(--sd-supply);
+}
+
+.supply-demand .sd-demand-input {
+  accent-color: var(--sd-demand);
+}
+
+.supply-demand .sd-result {
+  min-height: 3.2em;
+  margin: 12px 0 0;
+}
+
+.post-content .supply-demand > figcaption {
+  font-weight: 400;
+  margin-top: 4px;
+  font-size: 14px;
+}

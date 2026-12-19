@@ -1,0 +1,9 @@
+{{- /* Interactive supply-and-demand toy. Usage: {{< supply-demand >}}
+      Behavior: assets/js/supply-demand.js
+      Styles:   assets/css/extended/supply-demand.css
+      Without JavaScript (and in RSS readers) only the fallback text shows. */ -}}
+{{- $js := resources.Get "js/supply-demand.js" | minify | fingerprint -}}
+<figure class="supply-demand" data-supply-demand>
+<p class="sd-fallback">(There is an interactive supply-and-demand chart here. When proofs get cheaper, the supply curve moves right, so the price falls and the amount of verified software grows.)</p>
+</figure>
+<script src="{{ $js.RelPermalink }}" defer></script>
