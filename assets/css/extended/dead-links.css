@@ -1,0 +1,33 @@
+/* Links whose page is gone (layouts/partials/mark-dead-links.html): a ghostly
+   grey with a small raised skull in front. The popup says since when. */
+:root {
+  --spectral: #666c7a;
+}
+
+.dark {
+  --spectral: #9aa1b0;
+}
+
+/* Without JavaScript the page follows the system's theme and has no .dark. */
+@media (prefers-color-scheme: dark) and (scripting: none) {
+  :root {
+    --spectral: #9aa1b0;
+  }
+}
+
+:is(.post-content, .hover-popup) a[data-dead] {
+  color: var(--spectral);
+}
+
+/* An inline box rather than an inline-block, so that the skull never ends up
+   alone at the end of a line. */
+:is(.post-content, .hover-popup) a[data-dead]::before {
+  --skull: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill-rule='evenodd' d='M8 0C3.8 0 1 2.8 1 6.6c0 2.2 1 3.9 2.6 4.9V14c0 1 .6 1.6 1.5 1.6h.7v-2h1.4v2h1.6v-2h1.4v2h.7c.9 0 1.5-.6 1.5-1.6v-2.5C14 10.5 15 8.8 15 6.6 15 2.8 12.2 0 8 0zM5.1 5.2a1.9 1.9 0 1 1 0 3.8 1.9 1.9 0 0 1 0-3.8zm5.8 0a1.9 1.9 0 1 1 0 3.8 1.9 1.9 0 0 1 0-3.8zM8 9.2l1 2H7z'/%3E%3C/svg%3E");
+
+  content: "\2060";
+  content: "\2060" / "Dead link: ";
+  padding-inline-end: 0.85em;
+  background: currentColor;
+  mask: var(--skull) left 0.1em / 0.72em no-repeat;
+  forced-color-adjust: none;
+}

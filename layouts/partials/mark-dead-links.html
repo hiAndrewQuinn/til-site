@@ -1,0 +1,14 @@
+{{- /* Marks links whose page is gone. They keep their address and text, and get
+      data-dead with the date from data/dead_links.json.
+      Styles: assets/css/extended/dead-links.css
+      Popup:  assets/js/hover-popups.js */ -}}
+{{- $content := . -}}
+{{- range hugo.Data.dead_links -}}
+  {{- $mark := printf `data-dead="%s" ` .since -}}
+  {{- $href := printf `href="%s` (htmlEscape .url) -}}
+  {{- /* The address may be followed by a #fragment. */ -}}
+  {{- range slice `"` `#` -}}
+    {{- $content = replace $content (printf "%s%s" $href .) (printf "%s%s%s" $mark $href .) -}}
+  {{- end -}}
+{{- end -}}
+{{- return (safeHTML $content) -}}

@@ -1,9 +1,11 @@
-/* Popups for footnote numbers, zequals (rounded numbers marked with a Z), and
-   links to my own writing, which show the start of the page they go to.
+/* Popups for footnote numbers, zequals (rounded numbers marked with a Z), dead
+   links (marked with a skull), and links to my own writing, which show the
+   start of the page they go to.
    On hover an empty shaded box appears at once, so you can see what the popup
    will cover; the content follows after READ_DELAY_MS. Popups stack: a footnote
    or Z inside a popup opens another on top. On touch screens, tapping a zequal
-   opens it, and tapping a footnote or a link still goes there.
+   opens it, and tapping a footnote or a link still goes there. A dead link
+   opens its popup on the first tap and goes there on the second.
 
    Previews of other TILs are fetched on hover. andrew-quinn.me does not let
    other sites read its pages, so layouts/partials/link-previews.html copies the
@@ -17,6 +19,7 @@
   const BASE_Z_INDEX = 100;
   const PREVIEW_CHARS = 3000; // roughly how much of a page to show
   const TRIGGERS = ":is(.post-content, .hover-popup) :is(a[href], .zequal)";
+  const OWN_CONTENT = ".zequal, .footnote-ref, [data-dead]"; // the rest show another page
   const NOT_IN_PREVIEW = "script, style, iframe, form, .footnotes, .anchor, .toc-simple, .outline, [data-outline], .supply-demand";
   const ZEQUALS_FOOTER =
     '<sup>Z</sup> is for <a href="https://robeastaway.com/blog/introducing-zequals">zequals</a>: ' +
@@ -106,7 +109,7 @@
   }
 
   const hasPopup = (trigger) => {
-    if (trigger.matches(".zequal, .footnote-ref")) return true;
+    if (trigger.matches(OWN_CONTENT)) return true;
     const preview = previewOf(trigger);
     return Boolean(preview) && pages.get(preview.address) !== null;
   };
@@ -144,6 +147,10 @@
 
   function contentFor(trigger) {
     const content = document.createElement("div");
+    if (trigger.matches("[data-dead]")) {
+      content.textContent = `Link dead as of ${trigger.dataset.dead}`;
+      return content;
+    }
     if (trigger.matches(".zequal")) {
       content.append(trigger.querySelector("template").content.cloneNode(true));
       const footer = document.createElement("p");
@@ -181,7 +188,7 @@
     clearTimeout(trimTimer);
     if (layers.some((layer) => layer.trigger === trigger)) return;
     trimTo(depthOf(trigger));
-    const preview = trigger.matches(".zequal, .footnote-ref") ? null : previewOf(trigger);
+    const preview = trigger.matches(OWN_CONTENT) ? null : previewOf(trigger);
     const content = preview ? document.createElement("div") : contentFor(trigger);
     if (!content) return;
 
@@ -244,7 +251,10 @@
   document.addEventListener("click", (event) => {
     const trigger = triggerOf(event);
     if (!trigger) return;
-    if (!trigger.matches(".zequal")) {
+    const isRead = layers.some((layer) => layer.trigger === trigger && !isPending(layer));
+    if (trigger.matches("[data-dead]") && event.pointerType === "touch" && !isRead) {
+      event.preventDefault();
+    } else if (!trigger.matches(".zequal")) {
       trimTo(0);
       return;
     }
