@@ -1,0 +1,20 @@
+{{- /* Returns the post's content with a list of related posts at the end, before
+      the footnotes. Related means sharing tags; see [related] in hugo.toml.
+      A post that has its own "Further reading from me" section keeps that. */ -}}
+{{- $content := .Content -}}
+{{- $title := "Further reading from me" -}}
+{{- $related := first 4 (where (site.RegularPages.Related .) "Section" "posts") -}}
+{{- if and (eq .Section "posts") $related (not (in $content $title)) -}}
+  {{- $items := "" -}}
+  {{- range $related -}}
+    {{- $items = printf "%s<li><a href=\"%s\">%s</a></li>\n" $items .RelPermalink (htmlEscape .Title) -}}
+  {{- end -}}
+  {{- $list := printf "<h2 id=\"further-reading-from-me\">%s</h2>\n<ul>\n%s</ul>\n" $title $items -}}
+  {{- $footnotes := `<div class="footnotes"` -}}
+  {{- if in $content $footnotes -}}
+    {{- $content = replace $content $footnotes (printf "%s%s" $list $footnotes) 1 -}}
+  {{- else -}}
+    {{- $content = printf "%s%s" $content $list -}}
+  {{- end -}}
+{{- end -}}
+{{- return (safeHTML $content) -}}
