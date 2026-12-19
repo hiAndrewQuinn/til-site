@@ -1,0 +1,141 @@
+/* Outline that follows the reader (layouts/shortcodes/outline.html).
+   Narrow screens: a bar along the bottom showing where you are; tap to open.
+   Wide screens: always open, in the empty space right of the article. */
+.outline {
+  /* Deeper entries fade toward the background. */
+  --outline-1: var(--content);
+  --outline-2: color-mix(in srgb, var(--content) 86%, var(--theme));
+  --outline-3: color-mix(in srgb, var(--content) 75%, var(--theme));
+  --outline-4: color-mix(in srgb, var(--content) 67%, var(--theme));
+
+  position: fixed;
+  z-index: 98; /* just under the theme's scroll-to-top button */
+  right: 0;
+  bottom: 0;
+  left: 0;
+  border-top: 1px solid var(--border);
+  background: var(--theme);
+  color: var(--content);
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.dark .outline {
+  --outline-2: color-mix(in srgb, var(--content) 80%, var(--theme));
+  --outline-3: color-mix(in srgb, var(--content) 64%, var(--theme));
+  --outline-4: color-mix(in srgb, var(--content) 55%, var(--theme));
+}
+
+.outline summary {
+  overflow: hidden;
+  padding: 12px 16px;
+  cursor: pointer;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.outline nav {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  max-height: 60vh;
+  padding: 0 16px 16px;
+}
+
+.outline ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.outline li ol {
+  padding-inline-start: 14px;
+}
+
+.outline a {
+  display: flex;
+  gap: 8px;
+  padding: 4px 8px;
+  border-inline-start: 3px solid transparent;
+  color: var(--outline-1);
+}
+
+.outline a[data-level="2"] {
+  color: var(--outline-2);
+}
+
+.outline a[data-level="3"] {
+  color: var(--outline-3);
+}
+
+.outline a[data-level="4"] {
+  color: var(--outline-4);
+}
+
+.outline a[data-level]:hover {
+  color: var(--content);
+  text-decoration: underline;
+}
+
+.outline a[data-level][aria-current] {
+  border-color: var(--tertiary);
+  color: var(--content);
+  font-weight: 600;
+}
+
+.outline-number {
+  flex: none;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Just above READING_LINE in outline.js, so a clicked entry becomes current. */
+.post-content h2,
+.post-content :is([data-o], [data-o3], [data-o4]) {
+  scroll-margin-top: 34vh;
+}
+
+/* The exact words a clicked entry stands for. */
+::highlight(outline-target) {
+  background-color: color-mix(in srgb, var(--tertiary) 22%, transparent);
+}
+
+/* Leave room so the bar never covers the end of the page. */
+body:has(> .outline) {
+  padding-bottom: 48px;
+}
+
+@media (min-width: 1200px) {
+  .outline {
+    top: 72px; /* clears the site header */
+    right: auto;
+    bottom: auto;
+    left: calc(50% + var(--main-width) / 2 + 24px);
+    width: min(320px, calc(50vw - var(--main-width) / 2 - 48px));
+    border: 0;
+    /* Shrinks a little on short windows so the whole outline fits. */
+    font-size: clamp(12px, 1.5vh, 14px);
+    line-height: 1.25;
+  }
+
+  .outline summary {
+    display: none;
+  }
+
+  .outline nav {
+    max-height: calc(100vh - 88px);
+    padding: 0;
+  }
+
+  .outline a {
+    padding-block: 0.12em;
+  }
+
+  body:has(> .outline) {
+    padding-bottom: 0;
+  }
+}
+
+@media print {
+  .outline {
+    display: none;
+  }
+}

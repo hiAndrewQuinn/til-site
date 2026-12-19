@@ -1,0 +1,11 @@
+{{- /* Outline that follows the reader. Usage: put {{< outline >}} at the top
+      of a post. Top-level entries come from the post's ## headings. For
+      deeper entries, put one of these right before the sentence it describes:
+        <span data-o="Level 2 label"></span>
+        <span data-o3="Level 3 label"></span>
+        <span data-o4="Level 4 label"></span>
+      Behavior: assets/js/outline.js
+      Styles:   assets/css/extended/outline.css
+      Without JavaScript (and in RSS readers) nothing shows. */ -}}
+{{- $js := resources.Get "js/outline.js" | minify | fingerprint -}}
+<script src="{{ $js.RelPermalink }}" defer></script>
