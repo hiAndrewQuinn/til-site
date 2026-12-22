@@ -43,11 +43,7 @@
 }
 
 .post-entry:hover {
-  background: yellow;
-}
-
-.dark .post-entry:hover {
-  background: black;
+  background: var(--hover-bg);
 }
 
 

@@ -36,18 +36,8 @@
     margin-inline-end: 8px;
 }
 
-button#theme-toggle {
-    font-size: 26px;
+.logo-switches .q-theme {
     margin: auto 4px;
-}
-
-body.dark #moon {
-    vertical-align: middle;
-    display: none;
-}
-
-body:not(.dark) #sun {
-    display: none;
 }
 
 #menu {

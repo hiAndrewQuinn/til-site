@@ -82,6 +82,8 @@ home = [ "HTML", "RSS", "JSON" ]
 
 [params]
 defaultTheme = "auto"
+# The theme button is ours: layouts/partials/header.html
+disableThemeToggle = true
 ShowPostNavLinks = true
 ShowBreadCrumbs = true
 ShowCodeCopyButtons = true
