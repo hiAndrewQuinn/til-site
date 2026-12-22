@@ -10,6 +10,8 @@ buildFuture = false
 buildExpired = false
 enableEmoji = true
 
+copyright = '© [Andrew Quinn](https://andrew-quinn.me/) · [Privacy](https://andrew-quinn.me/privacy/)'
+
 [minify]
 disableXML = true
 
