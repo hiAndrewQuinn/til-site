@@ -29,27 +29,15 @@ h1, h2, h3, h4, h5, h6, .logo a {
 
 
 h1, .logo a {
-  color: var(--barn-red);
-}
-
-.dark h1, .dark .logo a {
-  color: #ff9b85;  /* Dark mode heading color matching main site */
+  color: var(--heading);
 }
 
 h2 {
-  color: var(--copper);
-}
-
-.dark h2 {
-  color: #d4a574;  /* Dark mode h2 color matching main site */
+  color: var(--heading-2);
 }
 
 h3 {
-  color: var(--bistre);
-}
-
-.dark h3 {
-  color: #e8dcc8;  /* Dark mode h3 color matching main site */
+  color: var(--text);
 }
 
 body {
