@@ -1,4 +1,4 @@
-{{- /* The theme's header, with the shared theme button. */ -}}
+{{- /* The theme's header, with the shared phone menu and theme button. */ -}}
 {{- /* PaperMod styles the night with .dark on <body>. Keep that in step with
        the shared theme button (static/quinn/theme.js). */}}
 <script>
@@ -42,11 +42,10 @@
                 {{- $label_text -}}
             </a>
             {{- end }}
-            <div class="logo-switches">
-                <button type="button" class="q-theme" data-theme-toggle accesskey="t" hidden></button>
-            </div>
         </div>
         {{- $currentPage := . }}
+        <button type="button" class="q-menu-button" popovertarget="q-menu">Menu <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+        <div class="q-menu" id="q-menu" popover>
         <ul id="menu">
             {{- range site.Menus.main }}
             {{- $menu_item_url := (cond (strings.HasSuffix .URL "/") .URL (printf "%s/" .URL) ) | absLangURL }}
@@ -72,5 +71,7 @@
             </li>
             {{- end }}
         </ul>
+        </div>
+        <button type="button" class="q-theme" data-theme-toggle accesskey="t" hidden></button>
     </nav>
 </header>

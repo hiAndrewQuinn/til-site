@@ -1,0 +1,11 @@
+/* One row: the name, the links (a menu on a phone: static/quinn/look.css) and
+   the theme button. */
+.nav { flex-wrap: nowrap; align-items: center; gap: 0 0.5rem; padding-inline: var(--gap); }
+.logo { margin: 0 auto 0 0; white-space: nowrap; }
+#menu { margin: 0; }
+@media (width < 44rem) {
+    .logo a { font-size: 20px; }
+    #menu { flex-direction: column; inline-size: 100%; white-space: normal; }
+    #menu li + li { margin-inline-start: 0; }
+}
+.nav .q-theme { border: 1px solid var(--rule-soft); border-radius: 50%; }
