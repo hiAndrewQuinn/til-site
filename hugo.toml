@@ -77,6 +77,7 @@ home = [ "HTML", "RSS", "JSON" ]
   files = ["**.png", "**.jpg", "**.jpeg", "**.gif", "**.webp", "**.svg"]
 
 [params]
+DateFormat = "2006-01-02"
 defaultTheme = "auto"
 # The theme button is ours: layouts/partials/header.html
 disableThemeToggle = true

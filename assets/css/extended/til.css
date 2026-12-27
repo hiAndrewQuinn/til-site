@@ -13,7 +13,7 @@
   --radius: .4rem;
 }
 main { margin-bottom: 3rem; }
-.til-nav, .pagination, .paginav, .terms-tags, .post-tags {
+.til-nav, .paginav, .terms-tags, .post-tags {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
@@ -26,7 +26,7 @@ main { margin-bottom: 3rem; }
 .notes { padding: 0; list-style: none; }
 .notes li {
   display: grid;
-  grid-template-columns: 4.5rem 1fr;
+  grid-template-columns: 6rem minmax(0, 1fr);
   gap: .5rem;
   align-items: baseline;
   margin: 0;
@@ -34,9 +34,19 @@ main { margin-bottom: 3rem; }
   border-bottom: 1px solid var(--rule-soft);
 }
 .notes a { overflow-wrap: anywhere; }
-time, .pagination span { font: .85rem var(--font-mono); color: var(--dim); }
-.pagination { margin-block: 1.5rem; }
-.next, .pagination a:last-child { margin-left: auto; text-align: right; }
+.notes time { font: .85rem var(--font-mono); color: var(--dim); }
+.note-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .15rem .85rem;
+  margin-top: .2rem;
+  font-size: .8rem;
+}
+.note-tags a:not(:hover) { color: var(--dim); font-weight: 400; }
+@media (max-width: 32rem) {
+  .notes li { grid-template-columns: 1fr; gap: .15rem; }
+}
+.next { margin-left: auto; text-align: right; }
 .paginav { border-top: 1px solid var(--rule-soft); padding-top: 1rem; }
 .paginav a { flex: 1 1 16rem; }
 .paginav .title, .post-meta, .breadcrumbs, footer small {
