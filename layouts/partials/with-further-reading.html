@@ -9,7 +9,7 @@
   {{- range $related -}}
     {{- $items = printf "%s<li><a href=\"%s\">%s</a></li>\n" $items .RelPermalink (htmlEscape .Title) -}}
   {{- end -}}
-  {{- $list := printf "<h2 id=\"further-reading-from-me\">%s</h2>\n<ul>\n%s</ul>\n" $title $items -}}
+  {{- $list := printf "<h2 id=\"further-reading-from-me\" class=\"auto-related\">%s</h2>\n<ul>\n%s</ul>\n" $title $items -}}
   {{- $footnotes := `<div class="footnotes"` -}}
   {{- if in $content $footnotes -}}
     {{- $content = replace $content $footnotes (printf "%s%s" $list $footnotes) 1 -}}

@@ -1,0 +1,112 @@
+.print-masthead, .print-references { display: none; }
+.print-button:not([hidden]) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .45rem;
+  padding: .35rem .65rem;
+  border: 1px solid var(--rule);
+  border-radius: 0;
+  background: var(--bg);
+  color: var(--link);
+  cursor: pointer;
+}
+.print-button:hover { color: var(--hover-text); background: var(--hover-bg); }
+@media (max-width: 39rem) {
+  .print-button { width: 100%; }
+}
+
+@page {
+  margin: 18mm 19mm 20mm;
+  @bottom-left {
+    content: "til.andrew-quinn.me";
+    font: 9pt "Lexend Deca", sans-serif;
+    color: #594b41;
+  }
+  @bottom-right {
+    content: counter(page) " / " counter(pages);
+    font: 9pt "Fira Code", monospace;
+    color: #594b41;
+  }
+}
+
+@media print {
+  html, body, body.dark {
+    color-scheme: light;
+    --bg: white;
+    --text: #201b17;
+    --dim: #50473e;
+    --link: #673411;
+    --heading: #601f10;
+    --heading-2: #633714;
+    --rule: #675a50;
+    --rule-soft: #bab0a6;
+    --code: #154933;
+    --code-bg: transparent;
+    --hover-bg: transparent;
+    --hover-text: #201b17;
+    --content: var(--text);
+    background: white;
+    color: var(--text);
+    font-size: 11pt;
+    line-height: 1.48;
+  }
+  body, body:has(> .outline), main { margin: 0; padding: 0; max-inline-size: none; }
+  .q-bar, .til-nav, .breadcrumbs, footer, button, .outline, .hover-popup,
+  .post-single > blockquote, .anchor, .footnote-backref, .sd-controls,
+  .sd-presets, .auto-related, .auto-related + ul,
+  .post-content .lntd:first-child { display: none !important; }
+
+  .print-masthead {
+    display: block;
+    padding-bottom: 7pt;
+    border-bottom: 1.5pt solid var(--heading);
+    break-after: avoid;
+  }
+  .print-masthead strong { font: 700 12pt var(--font-heading); color: var(--heading); }
+  .print-masthead a {
+    display: block;
+    font: 8pt/1.4 var(--font-mono);
+    color: var(--dim);
+    overflow-wrap: anywhere;
+    text-decoration: none;
+  }
+  h1 { font-size: 24pt; margin: 14pt 0 5pt; }
+  h2 { font-size: 16pt; }
+  h3 { font-size: 13pt; }
+  h1, h2, h3, h4, h5, h6, .post-header, thead { break-after: avoid; }
+  p, li { orphans: 3; widows: 3; }
+  a { text-decoration: none; }
+  .post-content, .notes, .print-references { overflow-wrap: anywhere; }
+  .post-content img, .post-content svg { max-height: 185mm; object-fit: contain; }
+  figure, img, tr, .highlight, .notes li, .supply-demand, .footnotes li,
+  .print-references li { break-inside: avoid; }
+  .post-content table { display: table; table-layout: fixed; font-size: 9pt; }
+  .post-content .highlight, .highlight :is(div, table, tbody, tr, td, pre) {
+    display: block;
+    overflow: visible;
+    width: auto;
+  }
+  .highlight, .post-content pre:not(.highlight pre) {
+    padding: 6pt 9pt;
+    border-left: 1.5pt solid var(--rule);
+  }
+  .post-content pre, .post-content code, .highlight .chroma .line {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    overflow: visible;
+    font-size: 9pt;
+    line-height: 1.4;
+    tab-size: 4;
+  }
+  .highlight .chroma .line { display: inline; }
+  [data-print-ref]::after {
+    content: " [" attr(data-print-ref) "]";
+    vertical-align: super;
+    font: 7pt var(--font-mono);
+  }
+  .print-references { display: block; font-size: 9pt; }
+  .print-references h2 { font-size: 13pt; margin-top: 14pt; }
+  .print-references ol { padding-left: 1.8em; }
+  .print-references a { font-weight: 300; color: var(--text); }
+}

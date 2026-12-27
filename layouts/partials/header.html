@@ -17,4 +17,14 @@
     {{ else }}
     <a href="/index.xml">RSS</a>
     {{ end }}
+    <button class="print-button" type="button" hidden>
+        <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
+            <path d="M6 9V2h12v7M6 18H2V9h20v9h-4M6 14h12v8H6zM17 11.5h2"/>
+        </svg>
+        Print version (PDF)
+    </button>
 </nav>
+<div class="print-masthead">
+    <strong>Andrew Quinn · Today I Learned</strong>
+    <a href="{{ .Permalink }}">{{ .Permalink }}</a>
+</div>

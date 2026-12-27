@@ -7,6 +7,10 @@
 
 <head>
     {{- partial "head.html" . }}
+    {{ $print := resources.Get "css/print.css" | fingerprint }}
+    <link rel="stylesheet" href="{{ $print.RelPermalink }}">
+    {{ $script := resources.Get "js/print.js" | minify | fingerprint }}
+    <script defer src="{{ $script.RelPermalink }}"></script>
 
 </head>
 
