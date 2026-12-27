@@ -1,13 +1,19 @@
-/* Footnotes are asides, meant to be read after the post itself, so set them
-   about 10% smaller and 20% dimmer than the body text.
-
-   The color is derived from --content, so it follows every theme. Only the
-   text is dimmed (no opacity on the whole block), because links would lose
-   too much contrast, especially copper on cream in light mode. */
 .post-content .footnotes {
-  --footnote-scale: 0.9em;
-  --footnote-strength: 80%;
+  color: var(--dim);
+  font-size: .9rem;
+}
 
-  font-size: var(--footnote-scale);
-  color: color-mix(in srgb, var(--content) var(--footnote-strength), transparent);
+.footnotes ol {
+  padding-inline-start: 1.6em;
+}
+
+.footnotes li::marker,
+.footnote-ref {
+  font-family: var(--font-mono);
+}
+
+.footnotes li:target {
+  border-inline-start: 2px solid var(--link);
+  padding-inline-start: .65em;
+  color: var(--text);
 }

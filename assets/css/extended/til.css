@@ -5,7 +5,6 @@
   --primary: var(--text);
   --secondary: var(--dim);
   --tertiary: var(--link);
-  --entry: var(--raised);
   --border: var(--rule-soft);
   --main-width: 47.5rem;
   --gap: 1.25rem;
