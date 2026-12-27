@@ -73,3 +73,7 @@ main { margin-bottom: 3rem; }
   border-radius: .3rem;
   cursor: pointer;
 }
+.highlight .lntable { margin: 0; background: var(--code-bg); }
+.lntable td { padding: 0; border: 0; }
+.lntable pre { margin: 0; }
+.lntd:first-child { user-select: none; }

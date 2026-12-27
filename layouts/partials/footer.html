@@ -7,7 +7,7 @@
 <script>
     document.querySelectorAll('pre > code').forEach((codeblock) => {
         const container = codeblock.closest(".highlight");
-        if (!container) return;
+        if (!container || codeblock.closest(".lntd:first-child")) return;
 
         const copybutton = document.createElement('button');
         copybutton.classList.add('copy-code');
