@@ -1,0 +1,35 @@
+{{ define "main" }}
+{{ $pages := .RegularPages }}
+{{ if .IsHome }}
+  {{ $pages = where (where site.RegularPages "Type" "in" site.Params.mainSections) "Params.hiddenInHomeList" "!=" true }}
+{{ end }}
+{{ $pager := .Paginate $pages.ByDate.Reverse }}
+{{ if .IsHome }}
+  <h1>Today I Learned</h1>
+  {{ if eq $pager.PageNumber 1 }}
+    <p>My notes on things I’ve learned, inspired by <a href="https://til.simonwillison.net/">Simon Willison’s TILs</a>.</p>
+  {{ end }}
+{{ else }}
+  <h1>{{ .Title }}</h1>
+  {{ .Content }}
+{{ end }}
+{{ range $pager.Pages.GroupByDate "2006" }}
+  <h2>{{ .Key }}</h2>
+  <ul class="notes">
+    {{ range .Pages }}
+      <li><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "02 Jan" }}</time>
+        <a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+    {{ end }}
+  </ul>
+{{ end }}
+{{ if gt $pager.TotalPages 1 }}
+<nav class="pagination" aria-label="Pages">
+  {{ with $pager.Prev }}<a href="{{ .URL }}">← Newer</a>{{ end }}
+  <span>{{ $pager.PageNumber }} / {{ $pager.TotalPages }}</span>
+  {{ with $pager.Next }}<a href="{{ .URL }}">Older →</a>{{ end }}
+</nav>
+{{ end }}
+{{ if .IsHome }}
+<p>For consulting through <a href="https://siilikuin.com">Siilikuin</a>, email my first name at siilikuin.com.</p>
+{{ end }}
+{{ end }}

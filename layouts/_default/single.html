@@ -34,13 +34,6 @@
   {{- partial "toc.html" . }}
   {{- end }}
 
-  <blockquote>
-    <em>
-      <a href="https://x.com/hiAndrewQuinn" style="text-decoration: underline;">Add me on X / Twitter</a>!
-      You can cite this post as a reason if you're shy.
-    </em>
-  </blockquote>
-
   {{- if .Content }}
   <div class="post-content">
     {{- $content := partial "with-further-reading.html" . }}
@@ -50,6 +43,13 @@
     {{- else }}{{ $content }}{{ end }}
   </div>
   {{- end }}
+
+  <blockquote>
+    <em>
+      <a href="https://x.com/hiAndrewQuinn">Add me on X / Twitter</a>!
+      You can cite this post as a reason if you're shy.
+    </em>
+  </blockquote>
 
   <footer class="post-footer">
     {{- $tags := .Language.Params.Taxonomies.tag | default "tags" }}

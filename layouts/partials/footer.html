@@ -1,0 +1,38 @@
+<footer>
+  <a href="#top" accesskey="g">Back to top ↑</a>
+  {{ partial "quinn-head.html" "foot" }}
+  <small>All thoughts are my own and not my employer’s.</small>
+</footer>
+{{- if (and (eq .Kind "page") (ne .Layout "archives") (ne .Layout "search") (.Param "ShowCodeCopyButtons")) }}
+<script>
+    document.querySelectorAll('pre > code').forEach((codeblock) => {
+        const container = codeblock.closest(".highlight");
+        if (!container) return;
+
+        const copybutton = document.createElement('button');
+        copybutton.classList.add('copy-code');
+        copybutton.innerHTML = '{{- i18n "code_copy" | default "copy" }}';
+
+        function copyingDone() {
+            copybutton.innerHTML = '{{- i18n "code_copied" | default "copied!" }}';
+            setTimeout(() => {
+                copybutton.innerHTML = '{{- i18n "code_copy" | default "copy" }}';
+            }, 2000);
+        }
+
+        copybutton.addEventListener('click', async () => {
+            const source = codeblock.cloneNode(true);
+            source.querySelectorAll('.ln').forEach(line => line.remove());
+            try {
+                await navigator.clipboard.writeText(source.textContent);
+                copyingDone();
+            } catch {
+                const selection = window.getSelection();
+                selection.selectAllChildren(codeblock);
+                copybutton.textContent = 'Press Ctrl+C or ⌘C';
+            }
+        });
+        container.appendChild(copybutton);
+    });
+</script>
+{{- end }}
